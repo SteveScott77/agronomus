@@ -34,8 +34,17 @@ kezelésével.
 
 1. **Supabase projekt**: hozz létre egy projektet a [supabase.com](https://supabase.com)
    oldalon (ingyenes tier elég).
-2. **Adatbázis séma**: a Supabase dashboardon nyisd meg az *SQL Editor*-t, másold be
-   a [`supabase/schema.sql`](supabase/schema.sql) teljes tartalmát és futtasd le.
+2. **Adatbázis séma** — a migrációk a [`supabase/migrations/`](supabase/migrations)
+   mappában vannak, és a Supabase CLI-vel tolhatod fel őket:
+   ```bash
+   npx supabase login                                  # egyszeri bejelentkezés
+   npx supabase link --project-ref <PROJEKT-REF>       # a projekt URL-jéből: https://<PROJEKT-REF>.supabase.co
+   npx supabase db push                                # migrációk alkalmazása
+   ```
+   A migrációk **idempotensek**: olyan adatbázisra is biztonságosan rátolhatók,
+   amin a sémát korábban kézzel (SQL editorból) hoztad létre.
+   *Alternatíva CLI nélkül:* másold be a migrációs fájl tartalmát az SQL Editorba
+   és futtasd le.
 3. **Környezeti változók**: másold a `.env.example` fájlt `.env` néven, és töltsd ki
    a *Settings → API* oldalról:
    ```

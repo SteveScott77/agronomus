@@ -20,7 +20,9 @@ export default function SetupNotice() {
               Hozz létre egy projektet a <b>supabase.com</b> oldalon.
             </List.Item>
             <List.Item>
-              Futtasd le a <Code>supabase/schema.sql</Code> tartalmát az SQL editorban.
+              Futtasd le a migrációkat: <Code>npx supabase link</Code>, majd{' '}
+              <Code>npx supabase db push</Code> (vagy másold a{' '}
+              <Code>supabase/migrations</Code> fájl tartalmát az SQL editorba).
             </List.Item>
             <List.Item>
               Másold a <Code>.env.example</Code> fájlt <Code>.env</Code> néven, és töltsd
